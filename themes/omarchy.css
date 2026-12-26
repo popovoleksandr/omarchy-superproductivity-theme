@@ -1,0 +1,523 @@
+/* Omarchy: a Super Productivity theme that follows the Omarchy desktop theme.
+ *
+ * Install it in Super Productivity with Settings, General, Appearance,
+ * "Install theme". It then appears in the Theme list as "Omarchy".
+ *
+ * Every colour is read from a variable that omarchy-superproductivity-theme
+ * writes into Super Productivity's styles.css on each Omarchy theme switch
+ * (--omarchy-background and so on), so the app changes with the desktop,
+ * live. The value after each comma is that colour in Tokyo Night. It is used
+ * when the variables are missing, so the theme still works without them, as a
+ * fixed Tokyo Night.
+ */
+
+/* Role colours. Super Productivity writes the colours of the open project as
+   inline custom properties on <html>, and Angular Material reads them there.
+   An author !important outranks an inline declaration, so these put the
+   Omarchy accent in their place: primary and accent both take the theme's
+   accent, warn takes its red. The labels of projects and tags keep the
+   colours you gave them. */
+html:root {
+  --palette-primary-50: var(--omarchy-mix-accent-background-90, #24293b) !important;
+  --palette-primary-50-no-rgb: var(--omarchy-mix-accent-background-90-rgb, 36,41,59) !important;
+  --palette-primary-contrast-50: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-primary-contrast-50-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-primary-100: var(--omarchy-mix-accent-background-82, #2b334c) !important;
+  --palette-primary-100-no-rgb: var(--omarchy-mix-accent-background-82-rgb, 43,51,76) !important;
+  --palette-primary-contrast-100: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-primary-contrast-100-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-primary-200: var(--omarchy-mix-accent-background-68, #394669) !important;
+  --palette-primary-200-no-rgb: var(--omarchy-mix-accent-background-68-rgb, 57,70,105) !important;
+  --palette-primary-contrast-200: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-primary-contrast-200-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-primary-300: var(--omarchy-mix-accent-background-45, #4f6599) !important;
+  --palette-primary-300-no-rgb: var(--omarchy-mix-accent-background-45-rgb, 79,101,153) !important;
+  --palette-primary-contrast-300: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-primary-contrast-300-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-primary-400: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-primary-400-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-primary-contrast-400: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-400-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-primary-500: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-primary-500-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-primary-contrast-500: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-500-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-primary-600: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-primary-600-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-primary-contrast-600: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-600-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-primary-700: var(--omarchy-mix-accent-foreground-15, #81a4f2) !important;
+  --palette-primary-700-no-rgb: var(--omarchy-mix-accent-foreground-15-rgb, 129,164,242) !important;
+  --palette-primary-contrast-700: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-700-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-primary-800: var(--omarchy-mix-accent-foreground-25, #86a6ef) !important;
+  --palette-primary-800-no-rgb: var(--omarchy-mix-accent-foreground-25-rgb, 134,166,239) !important;
+  --palette-primary-contrast-800: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-800-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-primary-900: var(--omarchy-mix-accent-foreground-35, #8aa7eb) !important;
+  --palette-primary-900-no-rgb: var(--omarchy-mix-accent-foreground-35-rgb, 138,167,235) !important;
+  --palette-primary-contrast-900: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-900-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-primary-A100: var(--omarchy-mix-accent-background-45, #4f6599) !important;
+  --palette-primary-A100-no-rgb: var(--omarchy-mix-accent-background-45-rgb, 79,101,153) !important;
+  --palette-primary-contrast-A100: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-primary-contrast-A100-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-primary-A200: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-primary-A200-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-primary-contrast-A200: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-A200-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-primary-A400: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-primary-A400-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-primary-contrast-A400: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-A400-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-primary-A700: var(--omarchy-mix-accent-foreground-15, #81a4f2) !important;
+  --palette-primary-A700-no-rgb: var(--omarchy-mix-accent-foreground-15-rgb, 129,164,242) !important;
+  --palette-primary-contrast-A700: var(--omarchy-background, #1a1b26) !important;
+  --palette-primary-contrast-A700-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-50: var(--omarchy-mix-accent-background-90, #24293b) !important;
+  --palette-accent-50-no-rgb: var(--omarchy-mix-accent-background-90-rgb, 36,41,59) !important;
+  --palette-accent-contrast-50: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-accent-contrast-50-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-accent-100: var(--omarchy-mix-accent-background-82, #2b334c) !important;
+  --palette-accent-100-no-rgb: var(--omarchy-mix-accent-background-82-rgb, 43,51,76) !important;
+  --palette-accent-contrast-100: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-accent-contrast-100-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-accent-200: var(--omarchy-mix-accent-background-68, #394669) !important;
+  --palette-accent-200-no-rgb: var(--omarchy-mix-accent-background-68-rgb, 57,70,105) !important;
+  --palette-accent-contrast-200: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-accent-contrast-200-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-accent-300: var(--omarchy-mix-accent-background-45, #4f6599) !important;
+  --palette-accent-300-no-rgb: var(--omarchy-mix-accent-background-45-rgb, 79,101,153) !important;
+  --palette-accent-contrast-300: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-accent-contrast-300-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-accent-400: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-accent-400-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-accent-contrast-400: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-400-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-500: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-accent-500-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-accent-contrast-500: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-500-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-600: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-accent-600-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-accent-contrast-600: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-600-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-700: var(--omarchy-mix-accent-foreground-15, #81a4f2) !important;
+  --palette-accent-700-no-rgb: var(--omarchy-mix-accent-foreground-15-rgb, 129,164,242) !important;
+  --palette-accent-contrast-700: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-700-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-800: var(--omarchy-mix-accent-foreground-25, #86a6ef) !important;
+  --palette-accent-800-no-rgb: var(--omarchy-mix-accent-foreground-25-rgb, 134,166,239) !important;
+  --palette-accent-contrast-800: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-800-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-900: var(--omarchy-mix-accent-foreground-35, #8aa7eb) !important;
+  --palette-accent-900-no-rgb: var(--omarchy-mix-accent-foreground-35-rgb, 138,167,235) !important;
+  --palette-accent-contrast-900: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-900-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-A100: var(--omarchy-mix-accent-background-45, #4f6599) !important;
+  --palette-accent-A100-no-rgb: var(--omarchy-mix-accent-background-45-rgb, 79,101,153) !important;
+  --palette-accent-contrast-A100: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-accent-contrast-A100-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-accent-A200: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-accent-A200-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-accent-contrast-A200: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-A200-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-A400: var(--omarchy-accent, #7aa2f7) !important;
+  --palette-accent-A400-no-rgb: var(--omarchy-accent-rgb, 122,162,247) !important;
+  --palette-accent-contrast-A400: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-A400-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-accent-A700: var(--omarchy-mix-accent-foreground-15, #81a4f2) !important;
+  --palette-accent-A700-no-rgb: var(--omarchy-mix-accent-foreground-15-rgb, 129,164,242) !important;
+  --palette-accent-contrast-A700: var(--omarchy-background, #1a1b26) !important;
+  --palette-accent-contrast-A700-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-50: var(--omarchy-mix-red-background-90, #302430) !important;
+  --palette-warn-50-no-rgb: var(--omarchy-mix-red-background-90-rgb, 48,36,48) !important;
+  --palette-warn-contrast-50: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-warn-contrast-50-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-warn-100: var(--omarchy-mix-red-background-82, #422b39) !important;
+  --palette-warn-100-no-rgb: var(--omarchy-mix-red-background-82-rgb, 66,43,57) !important;
+  --palette-warn-contrast-100: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-warn-contrast-100-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-warn-200: var(--omarchy-mix-red-background-68, #613847) !important;
+  --palette-warn-200-no-rgb: var(--omarchy-mix-red-background-68-rgb, 97,56,71) !important;
+  --palette-warn-contrast-200: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-warn-contrast-200-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-warn-300: var(--omarchy-mix-red-background-45, #944d5f) !important;
+  --palette-warn-300-no-rgb: var(--omarchy-mix-red-background-45-rgb, 148,77,95) !important;
+  --palette-warn-contrast-300: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-warn-contrast-300-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-warn-400: var(--omarchy-red, #f7768e) !important;
+  --palette-warn-400-no-rgb: var(--omarchy-red-rgb, 247,118,142) !important;
+  --palette-warn-contrast-400: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-400-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-500: var(--omarchy-red, #f7768e) !important;
+  --palette-warn-500-no-rgb: var(--omarchy-red-rgb, 247,118,142) !important;
+  --palette-warn-contrast-500: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-500-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-600: var(--omarchy-red, #f7768e) !important;
+  --palette-warn-600-no-rgb: var(--omarchy-red-rgb, 247,118,142) !important;
+  --palette-warn-contrast-600: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-600-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-700: var(--omarchy-mix-red-foreground-15, #eb7f99) !important;
+  --palette-warn-700-no-rgb: var(--omarchy-mix-red-foreground-15-rgb, 235,127,153) !important;
+  --palette-warn-contrast-700: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-700-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-800: var(--omarchy-mix-red-foreground-25, #e485a0) !important;
+  --palette-warn-800-no-rgb: var(--omarchy-mix-red-foreground-25-rgb, 228,133,160) !important;
+  --palette-warn-contrast-800: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-800-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-900: var(--omarchy-mix-red-foreground-35, #dc8ba7) !important;
+  --palette-warn-900-no-rgb: var(--omarchy-mix-red-foreground-35-rgb, 220,139,167) !important;
+  --palette-warn-contrast-900: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-900-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-A100: var(--omarchy-mix-red-background-45, #944d5f) !important;
+  --palette-warn-A100-no-rgb: var(--omarchy-mix-red-background-45-rgb, 148,77,95) !important;
+  --palette-warn-contrast-A100: var(--omarchy-foreground, #a9b1d6) !important;
+  --palette-warn-contrast-A100-no-rgb: var(--omarchy-foreground-rgb, 169,177,214) !important;
+  --palette-warn-A200: var(--omarchy-red, #f7768e) !important;
+  --palette-warn-A200-no-rgb: var(--omarchy-red-rgb, 247,118,142) !important;
+  --palette-warn-contrast-A200: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-A200-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-A400: var(--omarchy-red, #f7768e) !important;
+  --palette-warn-A400-no-rgb: var(--omarchy-red-rgb, 247,118,142) !important;
+  --palette-warn-contrast-A400: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-A400-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+  --palette-warn-A700: var(--omarchy-mix-red-foreground-15, #eb7f99) !important;
+  --palette-warn-A700-no-rgb: var(--omarchy-mix-red-foreground-15-rgb, 235,127,153) !important;
+  --palette-warn-contrast-A700: var(--omarchy-background, #1a1b26) !important;
+  --palette-warn-contrast-A700-no-rgb: var(--omarchy-background-rgb, 26,27,38) !important;
+}
+
+/* The app sets its own colours on "body" and on "body.isDarkTheme". This
+   selector always matches <body> and outranks both, so one block serves light
+   and dark mode alike. */
+html body:is(body, .isDarkTheme) {
+  /* Omarchy palette */
+  --om-bg: var(--omarchy-background, #1a1b26);
+  --om-bg-dim: var(--omarchy-dark-background, #13141c);
+  --om-fg: var(--omarchy-foreground, #a9b1d6);
+  --om-fg-strong: var(--omarchy-bright-foreground, #c0caf5);
+  --om-fg-rgb: var(--omarchy-foreground-rgb, 169,177,214);
+  --om-bg-rgb: var(--omarchy-background-rgb, 26,27,38);
+  --om-accent: var(--omarchy-accent, #7aa2f7);
+  --om-red: var(--omarchy-red, #f7768e);
+  --om-green: var(--omarchy-green, #9ece6a);
+  --om-yellow: var(--omarchy-yellow, #e0af68);
+
+  /* Surfaces: fixed steps from the background towards the foreground, so a
+     light theme and a dark one both get raised cards they can read on. */
+  --surface-0: var(--om-bg-dim);
+  --surface-1: var(--om-bg);
+  --surface-2: var(--omarchy-mix-background-foreground-6, #232431);
+  --surface-3: var(--omarchy-mix-background-foreground-10, #282a38);
+  --surface-4: var(--omarchy-mix-background-foreground-14, #2e303f);
+  --surface-floating: var(--omarchy-mix-background-foreground-8, #252734);
+  --system-surface: var(--om-bg);
+
+  /* Ink */
+  --ink: var(--om-fg);
+  --ink-strong: var(--om-fg-strong);
+  --ink-muted: var(--omarchy-mix-foreground-background-35, #777d98);
+  --ink-on-channel: var(--om-fg-rgb);
+
+  /* Lines, scrim, overlays */
+  --separator: var(--omarchy-mix-background-foreground-14, #2e303f);
+  --divider: var(--omarchy-mix-background-foreground-18, #343646);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --bg-overlay: rgba(var(--om-bg-rgb), 0.8);
+
+  /* Brand and focus ring */
+  --brand: var(--om-accent);
+  --focus-ring: var(--om-accent);
+
+  /* Input fields */
+  --input-bg: rgba(var(--om-fg-rgb), 0.05);
+  --input-bg-hover: rgba(var(--om-fg-rgb), 0.08);
+  --input-border-color: rgba(var(--om-fg-rgb), 0.1);
+
+  /* Semantic colours */
+  --color-success: var(--om-green);
+  --success-green: var(--om-green);
+  --color-warning: var(--om-yellow);
+  --color-danger: var(--om-red);
+  --sun-yellow: var(--om-yellow);
+
+  /* Tokens the app splits by light and dark mode. Spelled from the palette
+     here, so they are right whichever mode Super Productivity is set to. */
+  --bg-slightly-lighter: var(--omarchy-mix-background-foreground-4, #20212d);
+  --bg-super-light: var(--omarchy-mix-background-foreground-24, #3c3f50);
+  --bg-drag-col: var(--omarchy-mix-background-foreground-5, #21232f);
+  --sidenav-hover-bg: rgba(var(--om-fg-rgb), 0.06);
+  --sidenav-item-active-bg: color-mix(in srgb, var(--om-accent) 18%, transparent);
+  --overlay-bg: var(--scrim);
+  --right-panel-bg-mobile: var(--surface-1);
+  --bottom-panel-bg: var(--surface-2);
+  --text-color-less-intense: var(--omarchy-mix-foreground-background-14, #959cbd);
+  --text-color-more-intense: var(--om-fg-strong);
+  --selected-task-bg-color: var(--surface-3);
+  --extra-border-color: var(--separator);
+  --standard-note-bg: var(--surface-2);
+  --standard-note-fg: var(--om-fg);
+  --standard-note-bg-hovered: var(--surface-3);
+  --task-c-current-bg: color-mix(in srgb, var(--om-accent) 14%, var(--surface-2));
+  --task-c-multi-selected-bg: color-mix(in srgb, var(--om-accent) 22%, var(--surface-2));
+  --task-arrival-tint: color-mix(in srgb, var(--om-accent) 26%, transparent);
+  --scrollbar-thumb: rgba(var(--om-fg-rgb), 0.22);
+  --scrollbar-thumb-hover: rgba(var(--om-fg-rgb), 0.45);
+  --scrollbar-track: transparent;
+  --close-btn-bg: var(--surface-4);
+  --close-btn-border: var(--separator);
+  --improvement-text: var(--om-fg-strong);
+  --improvement-button-text: var(--om-fg-strong);
+  --improvement-border: rgba(var(--om-fg-rgb), 0.33);
+  --attachment-bg: var(--surface-3);
+  --attachment-border: var(--separator);
+  --attachment-control-bg: rgba(var(--om-bg-rgb), 0.4);
+  --attachment-control-border: rgba(var(--om-bg-rgb), 0.5);
+  --attachment-control-hover-bg: rgba(var(--om-bg-rgb), 0.9);
+  --schedule-event-bg-in-side-panel: var(--surface-3);
+  --hover-controls-border: none;
+  --hover-controls-border-opacity: 0;
+  --task-detail-bg: var(--surface-2);
+  --task-detail-bg-hover: var(--surface-3);
+  --grid-color: rgba(var(--om-fg-rgb), 0.1);
+  --chip-outline-color: rgba(var(--om-fg-rgb), 0.3);
+  --progress-bg: rgba(var(--om-fg-rgb), 0.15);
+
+  /* The app's dark elevation ladder, which a few components read directly. */
+  --dark0: var(--om-bg-dim);
+  --dark0-5: var(--omarchy-mix-dark-background-background-50, #171821);
+  --dark1: var(--omarchy-mix-background-foreground-2, #1d1e2a);
+  --dark2: var(--omarchy-mix-background-foreground-3, #1e1f2b);
+  --dark3: var(--omarchy-mix-background-foreground-4, #20212d);
+  --dark4: var(--omarchy-mix-background-foreground-5, #21232f);
+  --dark4-5: var(--omarchy-mix-background-foreground-5, #21232f);
+  --dark5: var(--omarchy-mix-background-foreground-6, #232431);
+  --dark6: var(--omarchy-mix-background-foreground-7, #242632);
+  --dark8: var(--omarchy-mix-background-foreground-8, #252734);
+  --dark10: var(--omarchy-mix-background-foreground-9, #272936);
+  --dark12: var(--omarchy-mix-background-foreground-10, #282a38);
+  --dark16: var(--omarchy-mix-background-foreground-12, #2b2d3b);
+  --dark24: var(--omarchy-mix-background-foreground-14, #2e303f);
+
+  /* Angular Material. These tokens are a neutral grey, white or black in both
+     of the app's modes; each is given the palette colour that plays the same
+     part. Listed with tools/material-tokens.js against Super Productivity 20.2.0. */
+  --mat-app-background-color: var(--surface-1);
+  --mat-app-text-color: var(--ink);
+  --mat-option-label-text-color: var(--ink);
+  --mat-optgroup-label-text-color: var(--ink);
+  --mat-pseudo-checkbox-full-selected-checkmark-color: var(--om-bg);
+  --mat-pseudo-checkbox-full-unselected-icon-color: var(--ink-muted);
+  --mat-pseudo-checkbox-full-disabled-selected-checkmark-color: var(--om-bg);
+  --mat-card-elevated-container-color: var(--surface-2);
+  --mat-card-outlined-container-color: var(--surface-2);
+  --mat-card-outlined-outline-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-card-subtitle-text-color: var(--ink-muted);
+  --mat-card-filled-container-color: var(--surface-2);
+  --mat-tooltip-container-color: var(--ink);
+  --mat-tooltip-supporting-text-color: var(--om-bg);
+  --mat-form-field-state-layer-color: var(--ink);
+  --mat-form-field-select-disabled-option-text-color: rgba(var(--om-fg-rgb), 0.38);
+  --mat-form-field-enabled-select-arrow-color: var(--ink-muted);
+  --mat-form-field-filled-container-color: var(--input-bg);
+  --mat-form-field-filled-label-text-color: var(--ink-muted);
+  --mat-form-field-filled-hover-label-text-color: var(--ink-muted);
+  --mat-form-field-filled-input-text-color: var(--ink);
+  --mat-form-field-filled-input-text-placeholder-color: var(--ink-muted);
+  --mat-form-field-filled-active-indicator-color: var(--ink-muted);
+  --mat-form-field-filled-hover-active-indicator-color: var(--ink);
+  --mat-form-field-outlined-label-text-color: var(--ink-muted);
+  --mat-form-field-outlined-hover-label-text-color: var(--ink);
+  --mat-form-field-outlined-input-text-color: var(--ink);
+  --mat-form-field-outlined-input-text-placeholder-color: var(--ink-muted);
+  --mat-form-field-outlined-outline-color: rgba(var(--om-fg-rgb), 0.38);
+  --mat-form-field-outlined-hover-outline-color: var(--ink);
+  --mat-select-panel-background-color: var(--surface-floating);
+  --mat-select-enabled-trigger-text-color: var(--ink);
+  --mat-select-placeholder-text-color: var(--ink-muted);
+  --mat-select-enabled-arrow-color: var(--ink-muted);
+  --mat-autocomplete-background-color: var(--surface-floating);
+  --mat-dialog-container-color: var(--surface-floating);
+  --mat-dialog-subhead-color: var(--ink);
+  --mat-dialog-supporting-text-color: var(--ink-muted);
+  --mat-slide-toggle-selected-icon-color: var(--om-bg);
+  --mat-slide-toggle-disabled-selected-icon-color: var(--om-bg);
+  --mat-slide-toggle-disabled-selected-handle-color: var(--ink);
+  --mat-slide-toggle-disabled-selected-track-color: var(--ink);
+  --mat-slide-toggle-disabled-unselected-handle-color: var(--ink);
+  --mat-slide-toggle-disabled-unselected-icon-color: var(--om-bg);
+  --mat-slide-toggle-disabled-unselected-track-color: var(--ink);
+  --mat-slide-toggle-handle-surface-color: var(--om-bg);
+  --mat-slide-toggle-label-text-color: var(--ink);
+  --mat-slide-toggle-unselected-hover-handle-color: var(--ink);
+  --mat-slide-toggle-unselected-focus-handle-color: var(--ink);
+  --mat-slide-toggle-unselected-focus-state-layer-color: var(--ink);
+  --mat-slide-toggle-unselected-focus-track-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-slide-toggle-unselected-icon-color: var(--om-bg);
+  --mat-slide-toggle-unselected-handle-color: var(--ink-muted);
+  --mat-slide-toggle-unselected-hover-state-layer-color: var(--ink);
+  --mat-slide-toggle-unselected-hover-track-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-slide-toggle-unselected-pressed-handle-color: var(--ink);
+  --mat-slide-toggle-unselected-pressed-track-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-slide-toggle-unselected-pressed-state-layer-color: var(--ink);
+  --mat-slide-toggle-unselected-track-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-slider-with-tick-marks-active-container-color: var(--om-bg);
+  --mat-slider-disabled-active-track-color: var(--ink);
+  --mat-slider-disabled-handle-color: var(--ink);
+  --mat-slider-disabled-inactive-track-color: var(--ink);
+  --mat-slider-label-container-color: var(--ink);
+  --mat-slider-label-label-text-color: var(--om-bg);
+  --mat-slider-with-overlap-handle-outline-color: var(--ink);
+  --mat-slider-with-tick-marks-disabled-container-color: var(--ink);
+  --mat-menu-item-label-text-color: var(--ink);
+  --mat-menu-item-icon-color: var(--ink);
+  --mat-menu-container-color: var(--surface-floating);
+  --mat-menu-divider-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-list-list-item-label-text-color: var(--ink);
+  --mat-list-list-item-supporting-text-color: var(--ink-muted);
+  --mat-list-list-item-leading-icon-color: var(--ink-muted);
+  --mat-list-list-item-trailing-supporting-text-color: var(--ink-muted);
+  --mat-list-list-item-trailing-icon-color: var(--ink-muted);
+  --mat-list-list-item-selected-trailing-icon-color: var(--ink-muted);
+  --mat-list-list-item-disabled-label-text-color: var(--ink);
+  --mat-list-list-item-disabled-leading-icon-color: var(--ink);
+  --mat-list-list-item-disabled-trailing-icon-color: var(--ink);
+  --mat-list-list-item-hover-label-text-color: var(--ink);
+  --mat-list-list-item-hover-leading-icon-color: var(--ink-muted);
+  --mat-list-list-item-hover-state-layer-color: var(--ink);
+  --mat-list-list-item-hover-trailing-icon-color: var(--ink-muted);
+  --mat-list-list-item-focus-label-text-color: var(--ink);
+  --mat-list-list-item-focus-state-layer-color: var(--ink);
+  --mat-paginator-container-text-color: var(--ink);
+  --mat-paginator-container-background-color: var(--surface-2);
+  --mat-paginator-enabled-icon-color: var(--ink-muted);
+  --mat-checkbox-disabled-selected-checkmark-color: var(--om-bg);
+  --mat-checkbox-label-text-color: var(--ink);
+  --mat-checkbox-selected-checkmark-color: var(--om-bg);
+  --mat-checkbox-unselected-focus-icon-color: var(--ink);
+  --mat-checkbox-unselected-hover-icon-color: var(--ink);
+  --mat-checkbox-unselected-icon-color: var(--ink-muted);
+  --mat-checkbox-unselected-focus-state-layer-color: var(--ink);
+  --mat-checkbox-unselected-hover-state-layer-color: var(--ink);
+  --mat-checkbox-unselected-pressed-state-layer-color: var(--ink);
+  --mat-button-filled-container-color: var(--surface-3);
+  --mat-button-filled-disabled-state-layer-color: var(--ink-muted);
+  --mat-button-filled-label-text-color: var(--ink);
+  --mat-button-filled-state-layer-color: var(--ink);
+  --mat-button-outlined-disabled-outline-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-button-outlined-disabled-state-layer-color: var(--ink-muted);
+  --mat-button-outlined-label-text-color: var(--ink);
+  --mat-button-outlined-outline-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-button-outlined-state-layer-color: var(--ink);
+  --mat-button-protected-container-color: var(--surface-3);
+  --mat-button-protected-disabled-state-layer-color: var(--ink-muted);
+  --mat-button-protected-label-text-color: var(--ink);
+  --mat-button-protected-state-layer-color: var(--ink);
+  --mat-button-text-disabled-state-layer-color: var(--ink-muted);
+  --mat-button-text-label-text-color: var(--ink);
+  --mat-button-text-state-layer-color: var(--ink);
+  --mat-button-tonal-container-color: var(--surface-3);
+  --mat-button-tonal-disabled-state-layer-color: var(--ink-muted);
+  --mat-button-tonal-label-text-color: var(--ink);
+  --mat-button-tonal-state-layer-color: var(--ink);
+  --mat-icon-button-disabled-state-layer-color: var(--ink-muted);
+  --mat-icon-button-state-layer-color: var(--ink);
+  --mat-fab-container-color: var(--surface-3);
+  --mat-fab-disabled-state-layer-color: var(--ink-muted);
+  --mat-fab-foreground-color: var(--ink);
+  --mat-fab-small-container-color: var(--surface-3);
+  --mat-fab-small-disabled-state-layer-color: var(--ink-muted);
+  --mat-fab-small-foreground-color: var(--ink);
+  --mat-fab-small-state-layer-color: var(--ink);
+  --mat-fab-state-layer-color: var(--ink);
+  --mat-snack-bar-container-color: var(--ink);
+  --mat-snack-bar-supporting-text-color: var(--om-bg);
+  --mat-table-background-color: var(--surface-2);
+  --mat-table-header-headline-color: var(--ink);
+  --mat-table-row-item-label-text-color: var(--ink);
+  --mat-table-row-item-outline-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-badge-text-color: var(--om-bg);
+  --mat-bottom-sheet-container-text-color: var(--ink);
+  --mat-bottom-sheet-container-background-color: var(--surface-floating);
+  --mat-button-toggle-background-color: var(--surface-2);
+  --mat-button-toggle-disabled-state-background-color: var(--surface-2);
+  --mat-button-toggle-divider-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-button-toggle-legacy-disabled-state-background-color: var(--surface-2);
+  --mat-button-toggle-legacy-selected-state-text-color: var(--ink);
+  --mat-button-toggle-legacy-text-color: var(--ink);
+  --mat-button-toggle-selected-state-text-color: var(--ink);
+  --mat-button-toggle-state-layer-color: var(--ink);
+  --mat-button-toggle-text-color: var(--ink);
+  --mat-datepicker-calendar-date-selected-state-text-color: var(--om-bg);
+  --mat-datepicker-calendar-date-today-selected-state-outline-color: var(--om-bg);
+  --mat-datepicker-toggle-icon-color: var(--ink-muted);
+  --mat-datepicker-calendar-body-label-text-color: var(--ink-muted);
+  --mat-datepicker-calendar-period-button-text-color: var(--ink);
+  --mat-datepicker-calendar-period-button-icon-color: var(--ink-muted);
+  --mat-datepicker-calendar-navigation-button-icon-color: var(--ink-muted);
+  --mat-datepicker-calendar-header-divider-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-datepicker-calendar-header-text-color: var(--ink-muted);
+  --mat-datepicker-calendar-date-today-outline-color: var(--ink-muted);
+  --mat-datepicker-calendar-date-text-color: var(--ink);
+  --mat-datepicker-calendar-date-preview-state-outline-color: var(--ink-muted);
+  --mat-datepicker-range-input-separator-color: var(--ink);
+  --mat-datepicker-calendar-container-background-color: var(--surface-floating);
+  --mat-datepicker-calendar-container-text-color: var(--ink);
+  --mat-divider-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-expansion-container-background-color: var(--surface-2);
+  --mat-expansion-container-text-color: var(--ink);
+  --mat-expansion-actions-divider-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-expansion-header-text-color: var(--ink);
+  --mat-expansion-header-description-color: var(--ink-muted);
+  --mat-expansion-header-indicator-color: var(--ink-muted);
+  --mat-sidenav-container-divider-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-sidenav-container-background-color: var(--surface-2);
+  --mat-sidenav-container-text-color: var(--ink);
+  --mat-sidenav-content-background-color: var(--surface-1);
+  --mat-sidenav-content-text-color: var(--ink);
+  --mat-sidenav-scrim-color: var(--scrim);
+  --mat-stepper-header-icon-foreground-color: var(--om-bg);
+  --mat-stepper-header-selected-state-icon-foreground-color: var(--om-bg);
+  --mat-stepper-header-done-state-icon-foreground-color: var(--om-bg);
+  --mat-stepper-header-edit-state-icon-foreground-color: var(--om-bg);
+  --mat-stepper-container-color: var(--surface-2);
+  --mat-stepper-line-color: rgba(var(--om-fg-rgb), 0.12);
+  --mat-stepper-header-label-text-color: var(--ink-muted);
+  --mat-stepper-header-optional-label-text-color: var(--ink-muted);
+  --mat-stepper-header-selected-state-label-text-color: var(--ink);
+  --mat-stepper-header-icon-background-color: var(--ink-muted);
+  --mat-sort-arrow-color: var(--ink);
+  --mat-toolbar-container-background-color: var(--surface-2);
+  --mat-toolbar-container-text-color: var(--ink);
+  --mat-tree-container-background-color: var(--surface-2);
+  --mat-tree-node-text-color: var(--ink);
+  --mat-timepicker-container-background-color: var(--surface-floating);
+  --mat-chip-outline-color: var(--chip-outline-color);
+  --mat-tab-header-active-label-text-color: var(--ink);
+  --mat-tab-header-active-focus-label-text-color: var(--ink);
+  --mat-tab-header-active-hover-label-text-color: var(--ink);
+  --mat-tab-header-inactive-label-text-color: var(--ink-muted);
+}
+
+html body:is(body, .isDarkTheme) ::selection {
+  background: var(--omarchy-selection-background, #292e42);
+  color: var(--omarchy-selection-foreground, #c0caf5);
+}
+
+/* Super Productivity copies an installed theme's whole entry into the closed
+   Theme box, the text of its bin icon included, so the box reads
+   "Omarchydelete". While this theme is on, the box can only name this theme,
+   so the name is drawn here in place of that text. */
+html body:is(body, .isDarkTheme) theme-selector .mat-mdc-select-min-line {
+  position: relative;
+  color: transparent;
+}
+
+html body:is(body, .isDarkTheme) theme-selector .mat-mdc-select-min-line::after {
+  content: "Omarchy";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  color: var(--mat-select-enabled-trigger-text-color, var(--ink));
+}

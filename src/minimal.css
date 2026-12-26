@@ -1,0 +1,84 @@
+/* Omarchy Minimal: laid over the Omarchy theme above. Square corners, Omarchy's
+ * monospace font, no shadows, hairline rules: the flat look of Omarchy's own
+ * apps. Installed as "Omarchy Minimal".
+ */
+
+html body:is(body, .isDarkTheme) {
+  /* "monospace" is whatever `omarchy font set` chose: it writes the fontconfig
+     alias every program resolves. Named twice so the browser engine keeps the
+     normal text size instead of its smaller fixed-width default. */
+  --font-primary-stack: monospace, monospace;
+  --font-mono-stack: monospace, monospace;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --card-border-radius: 0px;
+  --task-border-radius: 0px;
+  --input-border-radius: 0px;
+
+  /* Nothing floats: every decorative shadow goes, a hairline takes its place. */
+  --whiteframe-shadow-1dp: none;
+  --whiteframe-shadow-2dp: none;
+  --whiteframe-shadow-3dp: none;
+  --whiteframe-shadow-4dp: none;
+  --whiteframe-shadow-6dp: none;
+  --whiteframe-shadow-8dp: none;
+  --whiteframe-shadow-12dp: none;
+  --whiteframe-shadow-24dp: none;
+  --card-shadow: none;
+  --task-shadow: none;
+  --task-current-shadow: none;
+  --task-selected-shadow: none;
+  --task-shadow-sub-task: none;
+  --task-detail-shadow: none;
+  --banner-shadow: none;
+  --bottom-nav-shadow: none;
+  --mat-dialog-container-elevation-shadow: none;
+  --mat-menu-container-elevation-shadow: none;
+  --mat-select-container-elevation-shadow: none;
+  --mat-autocomplete-container-elevation-shadow: none;
+  --mat-datepicker-calendar-container-elevation-shadow: none;
+  --mat-datepicker-calendar-container-touch-elevation-shadow: none;
+  --mat-fab-small-container-elevation-shadow: none;
+
+  --om-rule: rgba(var(--om-fg-rgb), 0.28);
+}
+
+/* Angular Material sets its own font on every component; this reaches them all
+   and leaves the icon font alone. */
+html body:is(body, .isDarkTheme),
+html body:is(body, .isDarkTheme) *:not(mat-icon, .mat-icon, .material-icons) {
+  font-family: monospace, monospace !important;
+  letter-spacing: 0 !important;
+}
+
+/* One rule rather than one per component, so a control added later comes out
+   square too. Radio buttons and spinners stay round: there the circle is the
+   shape, not decoration. */
+html body:is(body, .isDarkTheme) *,
+html body:is(body, .isDarkTheme) *::before,
+html body:is(body, .isDarkTheme) *::after,
+html body:is(body, .isDarkTheme) ::-webkit-scrollbar-thumb {
+  border-radius: 0 !important;
+}
+html body:is(body, .isDarkTheme) :is(.mdc-radio__background, .mdc-radio__outer-circle, .mdc-radio__inner-circle, .mat-mdc-progress-spinner, .mdc-circular-progress),
+html body:is(body, .isDarkTheme) :is(.mdc-radio__background, .mat-mdc-radio-touch-target)::before {
+  border-radius: 50% !important;
+}
+html body:is(body, .isDarkTheme) done-toggle .done-shape {
+  rx: 0;
+  ry: 0;
+}
+
+/* Floating layers lost their shadow; a hairline says where they end. */
+html body:is(body, .isDarkTheme) :is(.mat-mdc-menu-panel, .mat-mdc-dialog-surface, .mat-mdc-select-panel, .mat-mdc-autocomplete-panel, .mat-datepicker-content, .mat-mdc-snack-bar-container, .mat-mdc-tooltip-surface, .mat-bottom-sheet-container) {
+  box-shadow: none !important;
+  border: 1px solid var(--om-rule);
+}
+
+/* The name the closed Theme box shows while this theme is on. */
+html body:is(body, .isDarkTheme) theme-selector .mat-mdc-select-min-line::after {
+  content: "Omarchy Minimal";
+}

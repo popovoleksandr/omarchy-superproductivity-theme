@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# Omarchy theme-set hook of omarchy-superproductivity-theme.
+# Omarchy runs it after every theme switch, once the new theme's files are in
+# place, with the theme's name as $1. It hands the new colours to Super
+# Productivity, which reloads them without a restart.
+
+command="$HOME/.local/bin/omarchy-superproductivity-theme"
+[[ -x $command ]] || exit 0
+exec "$command" apply --quiet
